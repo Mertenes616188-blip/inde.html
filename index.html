@@ -4,495 +4,302 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DÜMEN GROUP | Mert Enes Yavuz</title>
-    
+
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script> <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-gold': '#996515',
+                        'cyber-maroon': '#4A0404',
+                        'midnight': '#000A1F',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        /* --- Temel Ayarlar ve Fontlar --- */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
-
-        :root {
-            --cyber-gold: #996515;
-            --cyber-gold-light: #D4AF37;
-            --cyber-maroon: #4A0404;
-            --midnight: #000A1F;
-            --black: #050505;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--black);
-            color: white;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* --- Scrollbar --- */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--black);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--cyber-gold);
-            border-radius: 4px;
-        }
-
-        /* --- Animasyonlu Arka Plan --- */
-        #canvas-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            z-index: -1;
-            opacity: 0.6;
-        }
-
-        /* --- Navigasyon --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            box-sizing: border-box;
-            pointer-events: none; /* Altındaki tıklamaları engellemesin */
-        }
-        nav * {
-            pointer-events: auto;
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            cursor: pointer;
-        }
-        .logo-text h1 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.8em;
-            margin: 0;
-            font-weight: 900;
-        }
-        .logo-text p {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6rem;
-            color: rgba(255,255,255,0.4);
-            letter-spacing: 0.2em;
-            margin: 5px 0 0 0;
-            text-transform: uppercase;
-        }
-
-        .nav-link {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: rgba(255,255,255,0.5);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.4em;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-        .nav-link:hover {
-            color: white;
-            transform: scale(1.05);
-        }
-
-        /* --- Hero Bölümü --- */
-        header {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 0.8rem 2rem;
-            border: 1px solid rgba(153, 101, 21, 0.2);
-            border-radius: 99px;
-            background: rgba(0,0,0,0.6);
+        body { background-color: #050505; overflow-x: hidden; color: white; }
+        
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(10px);
-            margin-bottom: 3rem;
-        }
-        .badge-dot {
-            width: 10px;
-            height: 10px;
-            background: var(--cyber-gold);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--cyber-gold);
-            animation: pulse 2s infinite;
-        }
-        .badge-text {
-            color: var(--cyber-gold);
-            font-size: 0.7rem;
-            letter-spacing: 0.5em;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-
-        .main-title {
-            font-size: 4rem;
-            font-weight: 900;
-            line-height: 0.9;
-            text-transform: uppercase;
-            font-style: italic;
-            margin: 2rem 0;
-            letter-spacing: -0.05em;
-        }
-        @media (min-width: 768px) {
-            .main-title { font-size: 8rem; }
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
-        .gradient-text {
-            background: linear-gradient(90deg, var(--cyber-maroon), var(--cyber-gold), var(--cyber-maroon));
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: flow 4s linear infinite;
-        }
-
-        .subtitle {
-            color: rgba(255,255,255,0.4);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.6em;
-            line-height: 2;
-            text-transform: uppercase;
-        }
-
-        /* --- Bölümler --- */
-        section {
-            padding: 8rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            margin-bottom: 4rem;
-        }
-        .section-subtitle {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--cyber-gold);
-            font-size: 0.7rem;
-            letter-spacing: 0.6em;
-            font-weight: bold;
-            display: block;
-            margin-bottom: 1rem;
-        }
-        .section-heading {
-            font-size: 3rem;
-            font-weight: 900;
-            text-transform: uppercase;
-            font-style: italic;
-            margin: 0;
-        }
-        .divider {
-            height: 2px;
-            width: 100px;
-            background: linear-gradient(90deg, var(--cyber-maroon), var(--cyber-gold), var(--cyber-maroon));
-            margin-top: 1.5rem;
-        }
-
-        /* --- Kartlar (Markalar) --- */
-        .grid-container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-        @media (min-width: 768px) {
-            .grid-container { grid-template-columns: 1fr 1fr; }
-        }
-
-        .card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 2rem;
-            padding: 3rem;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(255,255,255,0.1);
-        }
-        
-        .card-icon-bg {
+        /* AI Blob Effect (Sesli Sohbet Modu Havası) */
+        .ai-glow-container {
             position: absolute;
-            top: -2rem;
-            right: -2rem;
-            font-size: 15rem;
-            opacity: 0.03;
-            color: var(--cyber-gold);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px; height: 600px;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.4;
             pointer-events: none;
         }
+        .ai-blob {
+            position: absolute;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+        .blob-1 { top: 0; left: 0; width: 300px; height: 300px; background: #996515; }
+        .blob-2 { top: 0; right: 0; width: 300px; height: 300px; background: #4A0404; animation-delay: 2s; }
+        .blob-3 { bottom: 0; left: 100px; width: 350px; height: 350px; background: #D4AF37; animation-delay: 4s; }
 
-        .card-header-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--cyber-gold);
-            margin-bottom: 2rem;
-        }
-
-        .card h3 {
-            font-size: 2rem;
-            font-weight: 900;
-            font-style: italic;
-            margin: 0 0 1rem 0;
-            text-transform: uppercase;
-        }
-        .card p {
-            color: rgba(255,255,255,0.4);
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .links-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-        .link-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.2rem;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 0.8rem;
-            color: rgba(255,255,255,0.6);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            transition: all 0.3s ease;
-        }
-        .link-btn:hover {
-            background: rgba(255,255,255,0.1);
-            color: var(--cyber-gold);
-            transform: scale(1.05);
-        }
-
-        /* --- Animasyonlar --- */
-        @keyframes pulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.2); opacity: 0.7; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes flow {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 200% 50%; }
-        }
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* SVG Dümen Animasyonu */
-        .rotating-dumen {
-            animation: rotate 30s linear infinite;
-            transform-origin: center;
-        }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #996515; border-radius: 4px; }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-cyber-gold selection:text-black">
 
-    <div id="canvas-container"></div>
+    <canvas id="bg-canvas" class="fixed inset-0 z-0 opacity-40 pointer-events-none"></canvas>
 
-    <nav>
-        <div class="logo-container" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-            <svg width="56" height="56" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="45" stroke="#996515" stroke-width="2" fill="none" opacity="0.8"/>
-                <g class="rotating-dumen" style="transform-origin: 50px 50px;">
+    <nav class="fixed top-0 left-0 right-0 z-50 p-6 md:p-12 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="flex items-center gap-4 cursor-pointer" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+            <svg width="48" height="48" viewBox="0 0 100 100" class="hover:scale-110 transition-transform duration-500">
+                <defs>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#996515" />
+                        <stop offset="50%" style="stop-color:#D4AF37" />
+                        <stop offset="100%" style="stop-color:#996515" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" stroke="url(#goldGrad)" stroke-width="2" fill="none" opacity="0.8"/>
+                <g style="transform-origin: 50px 50px; animation: spin 20s linear infinite;">
                     <circle cx="50" cy="50" r="28" stroke="#996515" stroke-width="4" fill="none"/>
                     <line x1="50" y1="10" x2="50" y2="90" stroke="#996515" stroke-width="4"/>
                     <line x1="10" y1="50" x2="90" y2="50" stroke="#996515" stroke-width="4"/>
                     <line x1="22" y1="22" x2="78" y2="78" stroke="#996515" stroke-width="4"/>
                     <line x1="78" y1="22" x2="22" y2="78" stroke="#996515" stroke-width="4"/>
                 </g>
-                <circle cx="50" cy="50" r="4" fill="#D4AF37"/>
+                <style> @keyframes spin { to { transform: rotate(360deg); } } </style>
             </svg>
-            <div class="logo-text">
-                <h1>DÜMEN GROUP</h1>
-                <p>Mert Enes Yavuz</p>
+            <div class="hidden sm:block">
+                <h1 class="text-xs font-mono font-black tracking-[0.6em] text-white">DÜMEN GROUP</h1>
+                <p class="text-[9px] text-white/40 font-mono tracking-widest uppercase mt-1">Mert Enes Yavuz</p>
             </div>
         </div>
-
-        <a href="https://www.instagram.com/xrocktrabqbznevq/" target="_blank" class="nav-link">
-            <i data-lucide="instagram"></i> MERT ENES
+        <a href="https://www.instagram.com/xrocktrabqbznevq/" target="_blank" class="flex items-center gap-2 text-[10px] font-mono font-bold text-white/60 hover:text-cyber-gold tracking-widest transition-colors">
+            <i data-lucide="instagram" class="w-4 h-4"></i> MERT ENES
         </a>
     </nav>
 
-    <header>
-        <div class="badge">
-            <div class="badge-dot"></div>
-            <span class="badge-text">PRESTİJ EKOSİSTEMİ</span>
+    <header class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-20 overflow-hidden">
+        
+        <div class="ai-glow-container">
+            <div class="ai-blob blob-1"></div>
+            <div class="ai-blob blob-2"></div>
+            <div class="ai-blob blob-3"></div>
         </div>
 
-        <svg width="200" height="200" viewBox="0 0 100 100" style="margin-bottom: 2rem;">
-            <circle cx="50" cy="50" r="45" stroke="#996515" stroke-width="1" fill="none" opacity="0.5"/>
-            <g class="rotating-dumen" style="transform-origin: 50px 50px;">
-                <circle cx="50" cy="50" r="28" stroke="url(#goldGrad)" stroke-width="4" fill="none"/>
-                <path d="M50 15 L50 25" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M50 75 L50 85" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M15 50 L25 50" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M75 50 L85 50" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M25 25 L32 32" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M68 68 L75 75" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M75 25 L68 32" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-                <path d="M32 68 L25 75" stroke="#996515" stroke-width="3" stroke-linecap="round"/>
-            </g>
-            <defs>
-                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#996515" />
-                    <stop offset="50%" style="stop-color:#D4AF37" />
-                    <stop offset="100%" style="stop-color:#996515" />
-                </linearGradient>
-            </defs>
-        </svg>
+        <div class="z-10 text-center gs-reveal">
+            <div class="inline-flex items-center gap-3 px-6 py-2 border border-cyber-gold/20 rounded-full bg-black/40 backdrop-blur-xl mb-10">
+                <div class="w-2 h-2 rounded-full bg-cyber-gold animate-pulse"></div>
+                <span class="text-cyber-gold text-[10px] tracking-[0.4em] font-black uppercase">PRESTİJ EKOSİSTEMİ</span>
+            </div>
 
-        <h1 class="main-title">
-            DÜMEN <br>
-            <span class="gradient-text">TRABZON 2008</span>
-        </h1>
+            <h1 class="text-5xl md:text-[8rem] font-black text-white tracking-tighter leading-[0.9] uppercase italic mb-6">
+                DÜMEN <br class="hidden md:block"/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyber-maroon via-cyber-gold to-cyber-maroon bg-[length:200%_auto] animate-pulse">TRABZON 2008</span>
+            </h1>
 
-        <p class="subtitle">
-            Yaratıcı Mühendislik &<br> Dijital Estetik Birliği
-        </p>
+            <p class="text-white/40 font-mono text-xs uppercase tracking-[0.4em] mb-12">
+                Yaratıcı Mühendislik & Dijital Estetik Birliği
+            </p>
+        </div>
 
-        <div style="position: absolute; bottom: 2rem; animation: pulse 2s infinite;">
-            <i data-lucide="chevron-down" style="color: var(--cyber-gold); width: 36px; height: 36px;"></i>
+        <div class="absolute bottom-10 animate-bounce opacity-50">
+            <i data-lucide="chevron-down" class="text-cyber-gold w-8 h-8"></i>
         </div>
     </header>
 
-    <section>
-        <div class="section-title" style="text-align: center;">
-            <span class="section-subtitle">MARKALARIMIZ // 02</span>
-            <h2 class="section-heading">EKOSİSTEM</h2>
-            <div class="divider" style="margin: 1.5rem auto;"></div>
+    <section class="py-32 px-6 container mx-auto max-w-6xl">
+        <div class="text-left mb-20 gs-reveal">
+            <span class="font-mono text-cyber-gold text-[10px] font-bold tracking-[0.6em] uppercase block mb-4">EKOSİSTEM // 01</span>
+            <h2 class="text-4xl md:text-6xl font-black text-white uppercase italic">MARKALARIMIZ</h2>
+            <div class="h-1 w-32 bg-gradient-to-r from-cyber-gold to-transparent mt-6"></div>
         </div>
 
-        <div class="grid-container">
-            <div class="card">
-                <i data-lucide="palette" class="card-icon-bg"></i>
-                <div class="card-header-icon">
-                    <i data-lucide="palette" size="32"></i>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glass-card p-10 rounded-[2rem] group hover:-translate-y-2 transition-transform duration-300 gs-card">
+                <div class="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center mb-8 text-cyber-gold">
+                    <i data-lucide="palette" class="w-8 h-8"></i>
                 </div>
-                <h3>DÜMEN TRABZON 2008</h3>
-                <p>Yaratıcı görsel mühendislik ve yüksek kaliteli edit portfolyosu. Trabzonspor ruhunun dijital sanatla buluştuğu nokta.</p>
-                <div class="links-container">
-                    <a href="https://www.instagram.com/dtrabzon2008/" target="_blank" class="link-btn"><i data-lucide="instagram" size="14"></i> Instagram</a>
-                    <a href="https://x.com/DumenT2008" target="_blank" class="link-btn"><i data-lucide="twitter" size="14"></i> Twitter</a>
-                    <a href="https://www.tiktok.com/@dtrabzon2008" target="_blank" class="link-btn"><i data-lucide="external-link" size="14"></i> TikTok</a>
-                </div>
-            </div>
-
-            <div class="card">
-                <i data-lucide="shield-check" class="card-icon-bg"></i>
-                <div class="card-header-icon">
-                    <i data-lucide="shield-check" size="32"></i>
-                </div>
-                <h3>PREME YAZILIM</h3>
-                <p>Geleceğin dijital kaleleri. Siber güvenlik çözümleri ve stratejik yazılım geliştirme merkezi.</p>
-                <div class="links-container">
-                    <a href="https://www.instagram.com/premeyzlm/" target="_blank" class="link-btn"><i data-lucide="instagram" size="14"></i> Instagram</a>
-                    <a href="https://www.tiktok.com/@premeyzlm" target="_blank" class="link-btn"><i data-lucide="external-link" size="14"></i> TikTok</a>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase italic">DÜMEN TRABZON 2008</h3>
+                <p class="text-white/40 text-sm leading-relaxed mb-8 font-mono">
+                    Yaratıcı görsel mühendislik ve yüksek kaliteli edit portfolyosu. Trabzonspor ruhunun dijital sanatla buluştuğu nokta.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/dtrabzon2008/" target="_blank" class="px-4 py-2 border border-white/10 rounded-lg text-xs font-mono text-white/60 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-3 h-3"></i> INSTAGRAM
+                    </a>
+                    <a href="https://x.com/DumenT2008" target="_blank" class="px-4 py-2 border border-white/10 rounded-lg text-xs font-mono text-white/60 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="twitter" class="w-3 h-3"></i> TWITTER
+                    </a>
                 </div>
             </div>
 
-             <div class="card">
-                <i data-lucide="wind" class="card-icon-bg"></i>
-                <div class="card-header-icon">
-                    <i data-lucide="wind" size="32"></i>
+            <div class="glass-card p-10 rounded-[2rem] group hover:-translate-y-2 transition-transform duration-300 gs-card">
+                <div class="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center mb-8 text-cyber-maroon">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
                 </div>
-                <h3>KASKETİN FIRTINASI</h3>
-                <p>Yeni nesil içerik üretimi ve dinamik görsel anlatılar. Fırtınanın en dijital hali.</p>
-                <div class="links-container">
-                    <a href="https://www.instagram.com/kasketinfirtinasi/" target="_blank" class="link-btn"><i data-lucide="instagram" size="14"></i> Instagram</a>
-                    <a href="https://www.tiktok.com/@kasketinfirtinasi" target="_blank" class="link-btn"><i data-lucide="external-link" size="14"></i> TikTok</a>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase italic">PREME YAZILIM</h3>
+                <p class="text-white/40 text-sm leading-relaxed mb-8 font-mono">
+                    Geleceğin dijital kaleleri. Siber güvenlik çözümleri ve stratejik yazılım geliştirme merkezi.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/premeyzlm/" target="_blank" class="px-4 py-2 border border-white/10 rounded-lg text-xs font-mono text-white/60 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-3 h-3"></i> INSTAGRAM
+                    </a>
                 </div>
             </div>
 
-             <div class="card">
-                <i data-lucide="globe" class="card-icon-bg"></i>
-                <div class="card-header-icon">
-                    <i data-lucide="globe" size="32"></i>
+            <div class="glass-card p-10 rounded-[2rem] group hover:-translate-y-2 transition-transform duration-300 gs-card">
+                <div class="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center mb-8 text-blue-400">
+                    <i data-lucide="wind" class="w-8 h-8"></i>
                 </div>
-                <h3>DÜMEN GRUP (Resmi)</h3>
-                <p>Mert Enes Yavuz tarafından kurulan tüm markaların resmi yönetim ve koordinasyon merkezi.</p>
-                <div class="links-container">
-                    <a href="https://www.instagram.com/dumengrupofficial/" target="_blank" class="link-btn"><i data-lucide="instagram" size="14"></i> Instagram</a>
-                    <a href="https://www.tiktok.com/@dmengrupofficial" target="_blank" class="link-btn"><i data-lucide="external-link" size="14"></i> TikTok</a>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase italic">KASKETİN FIRTINASI</h3>
+                <p class="text-white/40 text-sm leading-relaxed mb-8 font-mono">
+                    Yeni nesil içerik üretimi ve dinamik görsel anlatılar. Fırtınanın en dijital hali.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/kasketinfirtinasi/" target="_blank" class="px-4 py-2 border border-white/10 rounded-lg text-xs font-mono text-white/60 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-3 h-3"></i> INSTAGRAM
+                    </a>
+                </div>
+            </div>
+
+             <div class="glass-card p-10 rounded-[2rem] group hover:-translate-y-2 transition-transform duration-300 gs-card">
+                <div class="w-14 h-14 bg-white/5 rounded-xl flex items-center justify-center mb-8 text-white">
+                    <i data-lucide="globe" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-black text-white mb-4 uppercase italic">DÜMEN GRUP (RESMİ)</h3>
+                <p class="text-white/40 text-sm leading-relaxed mb-8 font-mono">
+                    Mert Enes Yavuz tarafından kurulan tüm markaların resmi yönetim ve koordinasyon merkezi.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://www.instagram.com/dumengrupofficial/" target="_blank" class="px-4 py-2 border border-white/10 rounded-lg text-xs font-mono text-white/60 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2">
+                        <i data-lucide="instagram" class="w-3 h-3"></i> INSTAGRAM
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer style="text-align: center; padding: 4rem 2rem; color: rgba(255,255,255,0.3); font-size: 0.8rem;">
-        <p>&copy; 2024 Mert Enes Yavuz. Tüm Hakları Saklıdır.</p>
-        <p style="margin-top: 1rem; font-family: 'JetBrains Mono', monospace;">DÜMEN GROUP</p>
+    <section class="py-20 px-6 container mx-auto max-w-4xl">
+        <div class="glass-card p-8 rounded-2xl border-t-2 border-cyber-gold gs-reveal">
+            <div class="flex items-center gap-3 mb-6 text-cyber-gold">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+                <h3 class="font-bold font-mono tracking-widest">GİZLİLİK VE YASAL BİLDİRİM</h3>
+            </div>
+            <div class="space-y-4 text-xs font-mono text-white/50 leading-loose">
+                <p>
+                    <strong class="text-white">BAĞIMSIZLIK BEYANI:</strong> DÜMEN TRABZON 2008 markasının Trabzonspor Kulübü Derneği ile hiçbir resmi veya ticari bağı yoktur. Mert Enes Yavuz'un bağımsız sanat projesidir.
+                </p>
+                <p>
+                    <strong class="text-white">GİZLİLİK POLİTİKASI:</strong> Sitemiz kullanıcıların şahsi verilerini izinsiz kaydetmez veya paylaşmaz. Veri güvenliği Preme Yazılım standartlarıyla korunur.
+                </p>
+                <p>
+                    <strong class="text-white">TELİF HAKKI:</strong> 'DÜMEN GROUP' logolu tüm içeriklerin yasal hakları Mert Enes Yavuz'da saklıdır. İzinsiz ticari kullanım yasaktır.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-12 text-white/20 text-[10px] font-mono tracking-widest">
+        &copy; 2025 DÜMEN GROUP | MERT ENES YAVUZ
     </footer>
 
     <script>
         // İkonları Yükle
         lucide.createIcons();
 
-        // Three.js Arka Plan Animasyonu (Basitleştirilmiş Parçacık Efekti)
+        // GSAP Animasyonları (ScrollTrigger ile)
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Header Giriş Efekti
+        gsap.from(".gs-reveal", {
+            y: 50,
+            opacity: 0,
+            duration: 1.5,
+            stagger: 0.3,
+            ease: "power4.out",
+            delay: 0.2
+        });
+
+        // Kartların Gelişi
+        gsap.utils.toArray(".gs-card").forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                delay: i * 0.1,
+                ease: "power3.out"
+            });
+        });
+
+        // THREE.JS Arka Plan (Orijinal koddaki Sphere/Particles yapısı)
+        const canvas = document.getElementById('bg-canvas');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ alpha: true });
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-        // Parçacıklar
+        // Parçacıklar (Orijinal koddaki FluidBackground mantığına yakın)
         const geometry = new THREE.BufferGeometry();
-        const count = 2000;
-        const posArray = new Float32Array(count * 3);
+        const particlesCount = 2000;
+        const posArray = new Float32Array(particlesCount * 3);
 
-        for(let i = 0; i < count * 3; i++) {
-            posArray[i] = (Math.random() - 0.5) * 15; // Geniş dağılım
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 15;
         }
 
         geometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
         const material = new THREE.PointsMaterial({
             size: 0.02,
-            color: 0x996515, // Cyber Gold
+            color: 0x996515,
             transparent: true,
-            opacity: 0.6
+            opacity: 0.5
         });
 
         const particlesMesh = new THREE.Points(geometry, material);
         scene.add(particlesMesh);
-
         camera.position.z = 5;
 
-        // Mouse Hareketi
+        // Mouse Etkileşimi
         let mouseX = 0;
         let mouseY = 0;
 
@@ -501,49 +308,20 @@
             mouseY = event.clientY / window.innerHeight - 0.5;
         });
 
-        // Animasyon Döngüsü
         const animate = () => {
             requestAnimationFrame(animate);
-
             particlesMesh.rotation.y += 0.001;
-            particlesMesh.rotation.x += 0.001;
-
-            // Mouse ile hafif etkileşim
-            particlesMesh.rotation.y += mouseX * 0.05;
-            particlesMesh.rotation.x += mouseY * 0.05;
-
+            particlesMesh.rotation.x += mouseY * 0.01;
+            particlesMesh.rotation.y += mouseX * 0.01;
             renderer.render(scene, camera);
         };
-
         animate();
 
-        // Pencere Boyutlandırma
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
-
-        // GSAP Giriş Animasyonları
-        gsap.from(".main-title", {
-            duration: 1.5,
-            y: 100,
-            opacity: 0,
-            ease: "power4.out",
-            delay: 0.2
-        });
-        
-        gsap.from(".card", {
-            scrollTrigger: {
-                trigger: ".grid-container",
-                start: "top 80%"
-            },
-            y: 50,
-            opacity: 0,
-            duration: 1,
-            stagger: 0.2
-        });
-
     </script>
 </body>
 </html>
